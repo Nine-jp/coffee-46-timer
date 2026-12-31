@@ -52,19 +52,19 @@
             </div>
           </div>
           <p class="summary-meta" id="summaryMeta">5回注ぎ ・ 完了目安 3:30</p>
-          <p class="summary-meta sub" id="summaryYield">出来上がり目安 約160ml（粉の吸水 約40g除く）</p>
+          <p class="summary-meta sub" id="summaryYield">出来上がり目安 約140ml（粉の吸水 約20g除く）</p>
         </div>
 
         <div class="card control-card">
           <div class="control-row">
             <label for="doseInput" class="control-label">
               <span>粉量</span>
-              <small>基本 20g</small>
+              <small>既定 10g（4:6基本は20g）</small>
             </label>
             <div class="stepper">
               <button type="button" class="stepper-btn" id="doseMinus" aria-label="粉量を減らす">−</button>
               <div class="number-wrap">
-                <input id="doseInput" type="number" inputmode="decimal" min="5" max="60" step="0.5" value="20">
+                <input id="doseInput" type="number" inputmode="decimal" min="5" max="60" step="0.5" value="10">
                 <span class="unit">g</span>
               </div>
               <button type="button" class="stepper-btn" id="dosePlus" aria-label="粉量を増やす">＋</button>
@@ -76,12 +76,12 @@
           <div class="control-row">
             <label for="ratioInput" class="control-label">
               <span>お湯の倍率</span>
-              <small>既定 10倍（4:6基本は15倍）</small>
+              <small>既定 16倍（4:6基本は15倍）</small>
             </label>
             <div class="stepper">
               <button type="button" class="stepper-btn" id="ratioMinus" aria-label="倍率を減らす">−</button>
               <div class="number-wrap">
-                <input id="ratioInput" type="number" inputmode="decimal" min="8" max="18" step="0.5" value="10">
+                <input id="ratioInput" type="number" inputmode="decimal" min="8" max="18" step="0.5" value="16">
                 <span class="unit">倍</span>
               </div>
               <button type="button" class="stepper-btn" id="ratioPlus" aria-label="倍率を増やす">＋</button>
