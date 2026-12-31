@@ -180,6 +180,12 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
+.summary-meta.sub {
+  margin-top: 3px;
+  font-size: 11px;
+  opacity: 0.9;
+}
+
 /* Controls */
 .control-row {
   display: flex;

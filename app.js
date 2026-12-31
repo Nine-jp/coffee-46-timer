@@ -1,12 +1,15 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "coffee46_settings_v1";
+  const STORAGE_KEY = "coffee46_settings_v2";
+  const ABSORPTION_FACTOR = 2; // コーヒー粉が吸収・保持する湯量目安（粉重量の約2倍）
+  const MIN_RATIO = 8;
+  const MAX_RATIO = 18;
   const RING_CIRCUMFERENCE = 2 * Math.PI * 98; // 615.752...
 
   const DEFAULT_SETTINGS = {
     dose: 20,
-    ratio: 15,
+    ratio: 10,         // 20g × 10 = 総湯量200g（吸水 約40g → カップ出来上がり 約160ml）
     tasteSplitPct: 50, // 1投目の割合（最初の40%の中での%）
     strength: 3,       // 後半60%の投数（1: 薄い, 2: 濃い, 3: より濃い）
     soundEnabled: true,
@@ -29,6 +32,7 @@
     summaryFirst40: document.getElementById("summaryFirst40"),
     summaryLast60: document.getElementById("summaryLast60"),
     summaryMeta: document.getElementById("summaryMeta"),
+    summaryYield: document.getElementById("summaryYield"),
 
     doseInput: document.getElementById("doseInput"),
     doseMinus: document.getElementById("doseMinus"),
@@ -88,7 +92,7 @@
       const parsed = JSON.parse(raw);
       return {
         dose: clamp(Number(parsed.dose) || DEFAULT_SETTINGS.dose, 5, 60),
-        ratio: clamp(Number(parsed.ratio) || DEFAULT_SETTINGS.ratio, 12, 18),
+        ratio: clamp(Number(parsed.ratio) || DEFAULT_SETTINGS.ratio, MIN_RATIO, MAX_RATIO),
         tasteSplitPct: clamp(Math.round(Number(parsed.tasteSplitPct) || DEFAULT_SETTINGS.tasteSplitPct), 30, 70),
         strength: [1, 2, 3].includes(Number(parsed.strength)) ? Number(parsed.strength) : DEFAULT_SETTINGS.strength,
         soundEnabled: parsed.soundEnabled !== false,
@@ -258,6 +262,11 @@
     elements.summaryFirst40.textContent = String(first40);
     elements.summaryLast60.textContent = String(last60);
     elements.summaryMeta.textContent = `${pourCount}回注ぎ ・ 完了目安 ${formatTime(finishTime)}`;
+    const absorbed = Math.round(state.settings.dose * ABSORPTION_FACTOR);
+    const estimatedYield = Math.max(0, total - absorbed);
+    if (elements.summaryYield) {
+      elements.summaryYield.textContent = `出来上がり目安 約${estimatedYield}ml（粉の吸水 約${absorbed}g除く）`;
+    }
 
     const tasteInfo = getTasteInfo(pour1, pour2);
     elements.tasteLabel.textContent = tasteInfo.label;
@@ -565,14 +574,14 @@
   });
 
   elements.ratioMinus.addEventListener("click", () => {
-    updateSetting({ ratio: clamp(Math.round((state.settings.ratio - 0.5) * 10) / 10, 12, 18) });
+    updateSetting({ ratio: clamp(Math.round((state.settings.ratio - 0.5) * 10) / 10, MIN_RATIO, MAX_RATIO) });
   });
   elements.ratioPlus.addEventListener("click", () => {
-    updateSetting({ ratio: clamp(Math.round((state.settings.ratio + 0.5) * 10) / 10, 12, 18) });
+    updateSetting({ ratio: clamp(Math.round((state.settings.ratio + 0.5) * 10) / 10, MIN_RATIO, MAX_RATIO) });
   });
   elements.ratioInput.addEventListener("change", () => {
     const val = Number(elements.ratioInput.value);
-    updateSetting({ ratio: clamp(Number.isFinite(val) ? val : 15, 12, 18) });
+    updateSetting({ ratio: clamp(Number.isFinite(val) ? val : DEFAULT_SETTINGS.ratio, MIN_RATIO, MAX_RATIO) });
   });
 
   elements.tasteButtons.forEach((btn) => {
