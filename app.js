@@ -1,15 +1,15 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "coffee46_settings_v3";
+  const STORAGE_KEY = "coffee46_settings_v4";
   const ABSORPTION_FACTOR = 2; // コーヒー粉が吸収・保持する湯量目安（粉重量の約2倍）
   const MIN_RATIO = 8;
-  const MAX_RATIO = 18;
+  const MAX_RATIO = 20;
   const RING_CIRCUMFERENCE = 2 * Math.PI * 98; // 615.752...
 
   const DEFAULT_SETTINGS = {
     dose: 10,
-    ratio: 16,         // 10g × 16 = 総湯量160g（吸水 約20g → 出来上がり目安 約140ml）
+    ratio: 18,         // 10g × 18 = 総湯量180g（吸水 約20g → カップ出来上がり 約160ml）
     tasteSplitPct: 50, // 1投目の割合（最初の40%の中での%）
     strength: 3,       // 後半60%の投数（1: 薄い, 2: 濃い, 3: より濃い）
     soundEnabled: true,
