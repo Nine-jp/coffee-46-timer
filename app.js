@@ -9,7 +9,7 @@
 
   const DEFAULT_SETTINGS = {
     dose: 10,
-    ratio: 18,         // 10g × 18 = 総湯量180g（吸水 約20g → カップ出来上がり 約160ml）
+    ratio: 18,         // 10g × 18 = 総湯量180ml（吸水 約20ml → カップ出来上がり 約160ml）
     tasteSplitPct: 50, // 1投目の割合（最初の40%の中での%）
     strength: 3,       // 後半60%の投数（1: 薄い, 2: 濃い, 3: より濃い）
     soundEnabled: true,
@@ -238,9 +238,9 @@
       const metaEl = document.createElement("span");
       metaEl.className = "timeline-meta";
       if (step.kind === "pour") {
-        metaEl.innerHTML = `+${step.amount}g<small>計 ${step.cumulative}g</small>`;
+        metaEl.innerHTML = `+${step.amount}ml<small>計 ${step.cumulative}ml</small>`;
       } else {
-        metaEl.innerHTML = `完了<small>計 ${step.cumulative}g</small>`;
+        metaEl.innerHTML = `完了<small>計 ${step.cumulative}ml</small>`;
       }
 
       li.append(timeEl, labelEl, metaEl);
@@ -265,13 +265,13 @@
     const absorbed = Math.round(state.settings.dose * ABSORPTION_FACTOR);
     const estimatedYield = Math.max(0, total - absorbed);
     if (elements.summaryYield) {
-      elements.summaryYield.textContent = `出来上がり目安 約${estimatedYield}ml（粉の吸水 約${absorbed}g除く）`;
+      elements.summaryYield.textContent = `出来上がり目安 約${estimatedYield}ml（粉の吸水 約${absorbed}ml除く）`;
     }
 
     const tasteInfo = getTasteInfo(pour1, pour2);
     elements.tasteLabel.textContent = tasteInfo.label;
-    elements.tasteSplit1.textContent = `${pour1}g`;
-    elements.tasteSplit2.textContent = `${pour2}g`;
+    elements.tasteSplit1.textContent = `${pour1}ml`;
+    elements.tasteSplit2.textContent = `${pour2}ml`;
     elements.tasteHint.textContent = tasteInfo.hint;
     elements.tasteButtons.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.taste === tasteInfo.preset);
@@ -522,12 +522,12 @@
 
     if (step.kind === "pour") {
       elements.currentStepBadge.textContent = `${state.currentStepIndex + 1} / ${plan.pourCount} 投目`;
-      elements.currentPourAmount.innerHTML = `+${step.amount}<small>g</small>`;
+      elements.currentPourAmount.innerHTML = `+${step.amount}<small>ml</small>`;
       elements.currentCumulativeAmount.textContent = String(step.cumulative);
-      elements.stepInstruction.textContent = `合計 ${step.cumulative}g までお湯を注いでください`;
+      elements.stepInstruction.textContent = `合計 ${step.cumulative}ml までお湯を注いでください`;
     } else {
       elements.currentStepBadge.textContent = "抽出完了";
-      elements.currentPourAmount.innerHTML = `0<small>g</small>`;
+      elements.currentPourAmount.innerHTML = `0<small>ml</small>`;
       elements.currentCumulativeAmount.textContent = String(plan.total);
       elements.stepInstruction.textContent = "ドリッパーを外して完成です！";
     }
