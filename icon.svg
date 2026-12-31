@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1b1613"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#d49a5a" stroke-width="20" opacity="0.3"/>
+  <path d="M256 60 A196 196 0 0 1 426 158" fill="none" stroke="#e3ad70" stroke-width="20" stroke-linecap="round"/>
+  <text x="256" y="294" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="148" font-weight="800" fill="#f4efe9" letter-spacing="-4">4:6</text>
+</svg>

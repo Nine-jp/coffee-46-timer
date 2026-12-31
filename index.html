@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#141210">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="4:6 Coffee">
+  <meta name="description" content="粕谷哲氏考案の4:6メソッド専用ハンドドリップ・タイマーアプリ">
+  <title>4:6 メソッド コーヒータイマー</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge">4:6</span>
+        <div>
+          <h1>4:6 メソッド</h1>
+          <p class="subtitle">ハンドドリップ・タイマー</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="通知音の切り替え" title="通知音">
+          <span id="soundIcon">🔔</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- レシピ設定画面 -->
+      <section id="setupView" class="view active" aria-label="レシピ設定">
+        <div class="card summary-card">
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="summary-label">総湯量</span>
+              <span class="summary-value"><strong id="summaryTotal">300</strong><small>g</small></span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+              <span class="summary-label">40% 味</span>
+              <span class="summary-value"><strong id="summaryFirst40">120</strong><small>g</small></span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+              <span class="summary-label">60% 濃度</span>
+              <span class="summary-value"><strong id="summaryLast60">180</strong><small>g</small></span>
+            </div>
+          </div>
+          <p class="summary-meta" id="summaryMeta">5回注ぎ ・ 完了目安 3:30</p>
+        </div>
+
+        <div class="card control-card">
+          <div class="control-row">
+            <label for="doseInput" class="control-label">
+              <span>粉量</span>
+              <small>基本 20g</small>
+            </label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="doseMinus" aria-label="粉量を減らす">−</button>
+              <div class="number-wrap">
+                <input id="doseInput" type="number" inputmode="decimal" min="5" max="60" step="0.5" value="20">
+                <span class="unit">g</span>
+              </div>
+              <button type="button" class="stepper-btn" id="dosePlus" aria-label="粉量を増やす">＋</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="control-row">
+            <label for="ratioInput" class="control-label">
+              <span>お湯の倍率</span>
+              <small>基本 15倍</small>
+            </label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="ratioMinus" aria-label="倍率を減らす">−</button>
+              <div class="number-wrap">
+                <input id="ratioInput" type="number" inputmode="decimal" min="12" max="18" step="0.5" value="15">
+                <span class="unit">倍</span>
+              </div>
+              <button type="button" class="stepper-btn" id="ratioPlus" aria-label="倍率を増やす">＋</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card control-card">
+          <div class="section-head">
+            <h2>最初の 40%（味の調整）</h2>
+            <span class="pill" id="tasteLabel">ベーシック</span>
+          </div>
+          <div class="segment-group" role="radiogroup" aria-label="味の調整">
+            <button type="button" class="segment-btn" data-taste="sweet">より甘く</button>
+            <button type="button" class="segment-btn active" data-taste="basic">ベーシック</button>
+            <button type="button" class="segment-btn" data-taste="bright">より明るく</button>
+          </div>
+          <div class="slider-block">
+            <div class="slider-labels">
+              <span>1投目 <strong id="tasteSplit1">60g</strong></span>
+              <span>2投目 <strong id="tasteSplit2">60g</strong></span>
+            </div>
+            <input id="tasteRatioSlider" type="range" min="30" max="70" step="1" value="50" aria-label="1投目と2投目の配分">
+            <p class="hint" id="tasteHint">1投目と2投目を同じ量にする、標準のバランスです。</p>
+          </div>
+        </div>
+
+        <div class="card control-card">
+          <div class="section-head">
+            <h2>残りの 60%（濃度の調整）</h2>
+            <span class="pill" id="strengthLabel">より濃い</span>
+          </div>
+          <div class="segment-group" role="radiogroup" aria-label="濃度の調整">
+            <button type="button" class="segment-btn" data-strength="1">1回<br><small>薄い</small></button>
+            <button type="button" class="segment-btn" data-strength="2">2回<br><small>濃い</small></button>
+            <button type="button" class="segment-btn active" data-strength="3">3回<br><small>より濃い</small></button>
+          </div>
+          <p class="hint" id="strengthHint">中粗挽き〜粗挽きのおすすめ設定です（60%を3回に分けて注ぎます）。</p>
+        </div>
+
+        <div class="card preview-card">
+          <div class="section-head">
+            <h2>抽出プラン</h2>
+            <span class="hint-inline">※落ち切ったら次へ</span>
+          </div>
+          <ol id="setupTimeline" class="timeline"></ol>
+        </div>
+
+        <div class="sticky-cta">
+          <button id="startBrewBtn" type="button" class="primary-btn">抽出をスタート</button>
+        </div>
+      </section>
+
+      <!-- 抽出タイマー画面 -->
+      <section id="timerView" class="view" aria-label="抽出タイマー" hidden>
+        <div class="card timer-hero" id="timerHero">
+          <div class="timer-top-row">
+            <span class="step-badge" id="currentStepBadge">1 / 5 投目</span>
+            <span class="wakelock-badge" id="wakeLockBadge">画面維持</span>
+          </div>
+
+          <div class="clock-ring-wrap">
+            <svg class="progress-ring" viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="ring-track" cx="110" cy="110" r="98"></circle>
+              <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="98"></circle>
+            </svg>
+            <div class="clock-center">
+              <span class="elapsed-label">経過時間</span>
+              <div class="elapsed-time" id="elapsedDisplay">0:00</div>
+              <div class="countdown-pill" id="countdownDisplay">次まで 0:45</div>
+            </div>
+          </div>
+
+          <div class="pour-targets">
+            <div class="target-box emphasis">
+              <span class="target-label">今回注ぐ量</span>
+              <div class="target-value" id="currentPourAmount">+60<small>g</small></div>
+            </div>
+            <div class="target-box">
+              <span class="target-label">スケール目標</span>
+              <div class="target-value"><span id="currentCumulativeAmount">60</span><small>/ <span id="targetTotalAmount">300</span>g</small></div>
+            </div>
+          </div>
+
+          <p class="step-instruction" id="stepInstruction">お湯を 60g 注いでください</p>
+        </div>
+
+        <div class="timer-controls">
+          <button id="pauseResumeBtn" type="button" class="secondary-btn">一時停止</button>
+          <button id="nextStepBtn" type="button" class="primary-btn compact">次の注湯へ</button>
+        </div>
+
+        <div class="card timer-timeline-card">
+          <div class="section-head">
+            <h2>タイムライン</h2>
+            <button id="resetToSetupBtn" type="button" class="text-btn">設定へ戻る</button>
+          </div>
+          <ol id="timerTimeline" class="timeline"></ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
